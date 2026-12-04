@@ -3,18 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <title>Excel Web Add-in</title>
-</head>
-<body>
-    <h2>Excel Web Add-in 테스트</h2>
 
-    <button onclick="test()">
-        프로그램 실행
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+
+<body>
+    <h2>Excel 개인용 추가 기능</h2>
+
+    <button id="yellowButton" disabled>
+        선택 셀 노란색 변경
     </button>
 
+    <p id="status">Excel 연결 대기 중...</p>
+
     <script>
-        function test() {
-            alert("JavaScript 실행 성공!");
+        Office.onReady((info) => {
+
+            if (info.host === Office.HostType.Excel) {
+
+                document.getElementById("status").innerText =
+                    "Excel 연결 성공!";
+
+                document.getElementById("yellowButton").disabled = false;
+
+            } else {
+
+                document.getElementById("status").innerText =
+                    "Excel 추가 기능에서 실행해야 합니다.";
+
+            }
+
+        });
+
+        async function YellowCell() {
+
+            try {
+
+                await Excel.run(async (context) => {
+
+                    const range =
+                        context.workbook.getSelectedRange();
+
+                    range.format.fill.color = "#FFFF00";
+
+                    await context.sync();
+
+                });
+
+                document.getElementById("status").innerText =
+                    "노란색 변경 완료!";
+
+            } catch (error) {
+
+                document.getElementById("status").innerText =
+                    "오류: " + error.message;
+
+            }
+
         }
+
+        document.getElementById("yellowButton")
+            .addEventListener("click", YellowCell);
+
     </script>
 </body>
 </html>
