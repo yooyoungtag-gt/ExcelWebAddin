@@ -1,0 +1,17 @@
+{
+  "actions": [
+    {
+      "id": "YellowCell",
+      "type": "ExecuteFunction",
+      "name": "YellowCell"
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "YellowCell",
+      "key": {
+        "default": "Ctrl+Shift+Q"
+      }
+    }
+  ]
+}
