@@ -64,7 +64,10 @@
 
         document.getElementById("yellowButton")
             .addEventListener("click", YellowCell);
-
+        
+        // Ctrl+Shift+Q 단축키와 함수 연결
+        Office.actions.associate("YellowCell", YellowCell);
+        
     </script>
 </body>
 </html>
